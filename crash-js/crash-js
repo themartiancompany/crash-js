@@ -1267,6 +1267,10 @@ function
   return _verbose;
 }
 
+const
+  _debug_check =
+    _verbose_check;
+
 // ES module export
 
 export {
@@ -1289,6 +1293,7 @@ export {
   _config_dir_user_init,
   _cp,
   _cwd,
+  _debug_check,
   _dir_exists,
   _dirname,
   _display_error,
@@ -1355,6 +1360,7 @@ export {
   _stat,
   _to_bash_ass_array,
   _usr_get,
+  _verbose_check,
   _yargv_get
 };
 
