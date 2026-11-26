@@ -1395,6 +1395,8 @@ export {
 //     _cp,
 //   _cwd:
 //     _cwd,
+//   _debug_check:
+//     _debug_check,
 //   _dir_exists:
 //     _dir_exists,
 //   _dirname:
@@ -1521,6 +1523,8 @@ export {
 //     _to_bash_ass_array,
 //   _usr_get:
 //     _usr_get,
+//   _verbose_check:
+//     _verbose_check,
 //   _yargv_get:
 //     _yargv_get
 // };
