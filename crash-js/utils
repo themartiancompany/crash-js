@@ -78,6 +78,11 @@ const
   _cwd =
     _process.cwd;
 /* global
+     _print */
+const
+  _print =
+    _console.log;
+/* global
      _pwd */
 const
   _pwd =
@@ -374,6 +379,7 @@ export {
   _msg_info_obj,
   _msg_template,
   _msg_warning,
+  _print,
   _pwd,
   _stdout
 };
@@ -415,6 +421,8 @@ export {
 //     _msg_template,
 //   _msg_warning:
 //     _msg_warning,
+//   _print:
+//     _print,
 //   _pwd:
 //     _pwd,
 //   _stdout:

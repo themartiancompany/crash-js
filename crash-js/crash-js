@@ -321,6 +321,11 @@ const
 const
   _msg_warning =
     _utils._msg_warning;
+/* global
+     _print */
+const
+  _print =
+    _utils._print;
 
 async function
   _argv_get(
@@ -460,6 +465,29 @@ function
 const
   _get_cache =
     _cache_get;
+
+function
+  _enumerate(
+    _iterable) {
+  let
+    _couple,
+    _index,
+    _item;
+  const
+    _output =
+      [];
+  _index =
+    0;
+  for ( _item of _iterable ) {
+    _couple = [
+      _index,
+      _item
+    ];
+    _output.push(
+      _couple);
+  }
+  return _output;
+}
 
 function
   _range(
@@ -1300,6 +1328,7 @@ export {
   _du,
   _echo,
   _echo2,
+  _enumerate,
   _env,
   _env_get,
   _error_display,
@@ -1337,6 +1366,7 @@ export {
   _mv,
   _override_set,
   _path_join,
+  _print,
   _printf,
   _process_argv,
   _process_chdir,
@@ -1409,6 +1439,8 @@ export {
 //     _echo,
 //   _echo2:
 //     _echo2,
+//   _enumerate:
+//     _enumerate,
 //   _env:
 //     _env,
 //   _env_get:
