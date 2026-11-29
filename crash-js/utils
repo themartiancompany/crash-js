@@ -81,7 +81,7 @@ const
      _print */
 const
   _print =
-    _console.log;
+    console.log;
 /* global
      _pwd */
 const
