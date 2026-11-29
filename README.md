@@ -49,6 +49,9 @@ are provided by
 [`tmcsplit`](
   https://github.com/themartiancompany/tmcsplit).
 
+It also implements some native Python functions
+such as `enumerate`, `print` and `range`.
+
 This library is being used by most of
 Human Instrumentality Project (HIP)
 JavaScript programs.
