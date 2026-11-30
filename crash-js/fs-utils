@@ -386,17 +386,66 @@ function
 function
   _du(
     _path) {
+  let
+    _node,
+    _dir,
+    _dir_contents,
+    _file_stat,
+    _msg,
+    _size,
+    _sub_node,
+    _sub_node_path,
+    _total;
+  _total =
+    0;
   const
-    _file =
-      _stat(
-        _path);
-  const
-    _size =
-      _file[
-        "size"];
+    _stack = [
+      _path
+    ];
+  while ( _stack.length ) {
+    _node =
+      _stack.pop();
+    if ( _is_dir(
+           _node) ) {
+      _msg =
+        `Node '${_node}' ` +
+        "is a directory, adding its content to " +
+        "the stack.";
+      _msg_info(
+        _msg);
+      _dir_contents =
+        _ls(
+          _node);
+      for ( _sub_node of _dir_contents ) {
+        _sub_node_path =
+          _path_join([
+            _node,
+            _sub_node
+          ]);
+        _stack.push(
+          _sub_node_path);
+	}
+      }
+    else {
+      _file_stat =
+        _stat(
+          _node)
+      _size =
+        _file_stat[
+          "size"];
+      _total =
+        _total + _size;
+      _msg =
+        `Node '${_node}' is a file ` +
+        `adding to total its size '${_size}'. ` +
+        `Current total '${_total}'.`;
+      _msg_info(
+        _msg);
+    }
+  }
   const
     _out = [
-      _size,
+      _total,
       _path
     ];
   return _out;
