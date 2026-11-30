@@ -384,8 +384,132 @@ function
 }
 
 function
+  _block_size_check(
+    _block_size) {
+  let
+    _block_size_get;
+  // GNU do sets as default
+  // 1024. We don't care because
+  // we always want the exact bytes.
+  _default =
+    1;
+  _block_size_get =
+    false;
+  const
+    _block_size_type =
+      typeof(
+        _block_size);
+  if ( _block_size_type === "number" ) {
+    true;
+  }
+  if ( _block_size_type == "undefined" ) {
+    _msg =
+      "Block size undefined, setting " +
+      `default value '${_default}`
+    _msg_info(
+      _msg);
+    _block_size_get =
+      true;
+  }
+  else if ( _block_size_type === "string" ) {
+    if ( _block_size.length < 1 ) {
+      _msg =
+        "Block size is an empty string, setting " +
+        `default value '${_default}`
+      _msg_info(
+        _msg);
+      _block_size_get =
+        true;
+    }
+    else {
+      _msg =
+        "Block size is a string, " +
+        "converting to a number.";
+      _msg_info(
+        _msg);
+      const
+        _block_size_num =
+          Number(
+            _block_size);
+      if ( isNaN(
+             _block_size_num) ) {
+        _msg =
+          "Error converting the following " +
+          "value to a number:";
+        _msg_error(
+          _msg,
+          0);
+        _echo2(
+          _block_size);
+        throw _msg;
+      }
+      else {
+        _block_size =
+          _block_size_num;
+      }
+    }
+  }
+  else if ( _block_size_type === "object" ) {
+    if ( _block_size === null ) {
+      _msg =
+        "Block size is 'null', " +
+        `setting default '${_default}'.`;
+      _msg_info(
+        _msg);
+      _block_size_get =
+        true;
+    }
+    else {
+      const
+        _block_size_keys =
+          Object.keys(
+            _block_size);
+      if ( _block_size_keys.length < 1 ) {
+        _msg =
+          "Block size is an empty object, setting " +
+          `default value '${_default}`
+        _msg_info(
+          _msg);
+        _block_size_get =
+          true;
+      }
+      else {
+        _msg =
+          "Block size should be a number but " +
+          "it's this object:";
+        _msg_error(
+          _msg,
+          0);
+        _echo2(
+          _block_size);
+        throw _msg;
+      }
+    }
+  }
+  else {
+    _msg =
+      "Block size has type " +
+      `'${_block_size_type}', ` +
+      "but it should be a number. " +
+      "Current value:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _block_size);
+    throw _msg;
+  }
+  if ( _block_size_get ) {
+    _block_size =
+      _default;
+  }
+  return _default;
+}
+
+function
   _du(
-    _path) {
+    _path,
+    _block_size) {
   let
     _node,
     _dir,
@@ -396,6 +520,20 @@ function
     _sub_node,
     _sub_node_path,
     _total;
+  try {
+    _block_size =
+      _block_size_check(
+        _block_size);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_block_size_check'.";
+    _msg_error(
+      _msg,
+      0);
+    throw _error;
+  }
   _total =
     0;
   const
