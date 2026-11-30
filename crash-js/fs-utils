@@ -413,6 +413,23 @@ function
         "the stack.";
       _msg_info(
         _msg);
+      // I suppose it makes sense to add
+      // to the total also the directories
+      // sizes, for how small they are.
+      _file_stat =
+        _stat(
+          _node)
+      _size =
+        _file_stat[
+          "size"];
+      _total =
+        _total + _size;
+      _msg =
+        `Node '${_node}' is a file ` +
+        `adding to total its size '${_size}'. ` +
+        `Current total '${_total}'.`;
+      _msg_info(
+        _msg);
       _dir_contents =
         _ls(
           _node);
@@ -424,7 +441,7 @@ function
           ]);
         _stack.push(
           _sub_node_path);
-	}
+        }
       }
     else {
       _file_stat =
