@@ -668,6 +668,7 @@ function
     _file_stat,
     _msg,
     _size,
+    _stat_function,
     _sub_node,
     _sub_node_path,
     _total;
@@ -699,6 +700,14 @@ function
       0);
     throw _error;
   }
+  if ( _apparent_size === "n" ) {
+    _stat_function =
+      _stat;
+  }
+  if else ( _apparent_size === "y" ) {
+    _stat_function =
+      _lstat;
+  }
   _total =
     0;
   const
@@ -720,7 +729,7 @@ function
       // to the total also the directories
       // sizes, for how small they are.
       _file_stat =
-        _stat(
+        _stat_function(
           _node)
       _size =
         _file_stat[
@@ -748,7 +757,7 @@ function
       }
     else {
       _file_stat =
-        _stat(
+        _stat_function(
           _node)
       _size =
         _file_stat[
