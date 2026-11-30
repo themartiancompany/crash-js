@@ -647,7 +647,7 @@ function
       "The Martian Company OPFS module as well. " +
       "For more information about this issue, " +
       "consult the following resource: " +
-      `${_lstat_issue_uri}`
+      `${_lstat_issue_uri}`;
     _msg_error(
       _msg,
       0);
