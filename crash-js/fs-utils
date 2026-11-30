@@ -387,12 +387,14 @@ function
   _block_size_check(
     _block_size) {
   let
-    _block_size_get;
+    _block_size_get,
+    _msg;
   // GNU do sets as default
   // 1024. We don't care because
   // we always want the exact bytes.
-  _default =
-    1;
+  const
+    _default =
+      1;
   _block_size_get =
     false;
   const
@@ -503,6 +505,26 @@ function
     _block_size =
       _default;
   }
+  if ( _block_size < 1 ) {
+    _msg =
+      "Block size should be a " +
+      "positive integer.";
+    _msg_error(
+      _msg,
+      0);
+    throw _msg;
+  }
+  const
+    _block_size_num =
+      Math.floor(
+        _block_size);
+  if ( _block_size !== _block_size_num ) {
+    _msg =
+      `Input block size '${_block_size}' ` +
+      "is not an integer.";
+    _msg_warning(
+      _msg);
+  }
   return _default;
 }
 
@@ -597,6 +619,11 @@ function
       _msg_info(
         _msg);
     }
+  }
+  if ( _block_size > 1 ) {
+    _out =
+      _total /
+        _block_size
   }
   const
     _out = [
