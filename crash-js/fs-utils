@@ -704,7 +704,7 @@ function
     _stat_function =
       _stat;
   }
-  if else ( _apparent_size === "y" ) {
+  else if ( _apparent_size === "y" ) {
     _stat_function =
       _lstat;
   }
