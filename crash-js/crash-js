@@ -142,6 +142,11 @@ const
   _fs_worker_new =
     _fs_utils_module._fs_worker_new;
 /* global
+     _is_browser */
+const
+  _is_browser =
+    _fs_utils_module._is_browser;
+/* global
      _fs_worker_start */
 const
   _fs_worker_start =
@@ -1353,6 +1358,7 @@ export {
   _homedir_get,
   _json_display,
   _json_read,
+  _is_browser,
   _lib_get,
   _ls,
   _mkdir,
@@ -1485,6 +1491,8 @@ export {
 //     _json_display,
 //   _json_read:
 //     _json_read,
+//   _is_browser:
+//     _is_browser,
 //   _lib_get:
 //     _lib_get,
 //   _ls:

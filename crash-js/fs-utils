@@ -245,11 +245,6 @@ const
   _fs_read_file_sync =
     _fs.readFileSync;
 /* global
-     _fs_realpath_sync */
-const
-  _realpath =
-    _fs.realpathSync;
-/* global
      _fs_read_write_sync */
 const
   _fs_write_file_sync =
@@ -270,12 +265,17 @@ const
   _is_dir =
     _fs.isDir;
 /* global
+     _lstat */
+const
+  _lstat =
+    _fs.lstatSync;
+/* global
      _mkdir */
 const
   _mkdir =
     _fs.mkdirSync;
 /* global
-     _mv */
+     _rename_sync */
 const
   _rename_sync =
     _fs.renameSync;
@@ -284,6 +284,11 @@ const
 const
   _mkdtemp =
     _fs.mkdtempSync;
+/* global
+     _realpath */
+const
+  _realpath =
+    _fs.realpathSync;
 /* global
      _rm */
 const
@@ -529,9 +534,133 @@ function
 }
 
 function
+  _is_browser() {
+  let
+    _answer;
+  const
+    _window_type =
+      typeof(
+        window);
+  const
+    _global_type =
+      typeof(
+        global);
+  const
+    _global_is_global =
+      global.global === global;
+  const
+    _webpack_require_type =
+      typeof(
+        __webpack_require__);
+  if ( _window_type === 'undefined' &&
+       ( _global_type !== 'undefined' && _global_is_global ) &&
+       _webpack_require_type !== 'function' ) {
+    _answer =
+      false;
+  }
+  else {
+    _answer =
+      true;
+  }
+  return _answer;
+}
+
+function
+  _apparent_size_check(
+    _apparent_size) {
+  let
+    _msg,
+    _apparent_size_get;
+  const
+    _default =
+      "n";
+  _apparent_size_get =
+    false;
+  const
+    _apparent_size_type =
+      typeof(
+        _apparent_size);
+  if ( _apparent_size_type === "undefined" ) {
+    _msg =
+      "Apparent size switch undefined, " +
+      `setting default '${_default}'.`;
+    _msg_info(
+      _msg);
+    _apparent_size_get =
+      true;
+  }
+  else if ( _apparent_size_type === "string" ) {
+    if ( _apparent_size.length < 1 ) {
+      _msg =
+        "Apparent size switch is an empty string, " +
+        `setting default '${_default}'.`;
+      _msg_info(
+        _msg);
+      _apparent_size_get =
+        true;
+    }
+  }
+  else if ( _apparent_size_type === "boolean" ) {
+    if ( _apparent_size ) {
+      _apparent_size =
+        "y";
+    }
+    else {
+      _apparent_size =
+        "n";
+    }
+  }
+  else {
+    _msg =
+      "Apparent size switch has type " +
+      `'${_apparent_size_type}' but it should be a ` +
+      "string with value 'y' or 'n'.";
+    _msg_error(
+      _msg,
+      0);
+    throw _msg;
+  }
+  if ( _apparent_size_get ) {
+    _apparent_size =
+      _default;
+  }
+  if ( _apparent_size !== "y" &&
+       _apparent_size !== "n" ) {
+    _msg =
+      "The verbose switch should have " +
+      "value 'y' or 'n'.";
+    _msg_error(
+      _msg,
+      0);
+    throw _msg;
+  }
+  if ( _apparent_size === "y" &&
+       _is_browser() ) {
+    const
+      _lstat_issue_url =
+        "https://github.com/JiangJie/happy-opfs/issues/10" 
+    _msg =
+      "The apparent size switch " +
+      "is not available because the 'lstatSync' " +
+      "function is not implemented nor in 'Happy OPFS' " +
+      "nor in 'OPFS Tools', so it's not implemented in " +
+      "The Martian Company OPFS module as well. " +
+      "For more information about this issue, " +
+      "consult the following resource: " +
+      `${_lstat_issue_uri}`
+    _msg_error(
+      _msg,
+      0);
+    throw _msg;
+  }
+  return _apparent_size;
+}
+
+function
   _du(
     _path,
-    _block_size) {
+    _block_size,
+    _apparent_size) {
   let
     _node,
     _dir,
@@ -551,6 +680,20 @@ function
     _error) {
     _msg =
       "Error running '_block_size_check'.";
+    _msg_error(
+      _msg,
+      0);
+    throw _error;
+  }
+  try {
+    _apparent_size =
+      _apparent_size_check(
+        _apparent_size);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_apparent_size_check'.";
     _msg_error(
       _msg,
       0);
@@ -1504,6 +1647,7 @@ export {
     _file_write,
     _fs_worker_new,
     _fs_worker_start,
+    _is_browser,
     _json_display,
     _json_read,
     _lib_get,
@@ -1585,6 +1729,8 @@ export {
 //     _json_display,
 //   _json_read:
 //     _json_read,
+//   _is_browser:
+//     _is_browser,
 //   _lib_get:
 //     _lib_get,
 //   _ls:
