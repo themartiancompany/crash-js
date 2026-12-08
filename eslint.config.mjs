@@ -65,8 +65,7 @@ export default defineConfig([
  { ignores:
      _ignores,
    files:
-     [ "**/*.js",
-       `${_project}/*` ],
+     [ "**/*.js" ],
    languageOptions:
      { sourceType:
          "commonjs" } },
