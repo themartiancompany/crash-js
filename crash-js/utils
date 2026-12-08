@@ -100,14 +100,11 @@ function
   _argv_url_get(
     _key_name) {
   let
-    _argv,
     _assignment,
-    _assignments,
     _key,
     _key_value,
-    _location,
     _msg,
-    _url,
+    _result,
     _value;
   if ( typeof(
          _key_name) === 'undefined' ||
@@ -120,19 +117,22 @@ function
     _key_name =
       "";
   }
-  _argv =
-    [];
-  _location =
-    window.location;
-  _url =
-    _location.search.substring(
-      1);
-  _assignments =
-    _url.split(
-      '&');
-  for ( let
-          _result =
-            0;
+  const
+    _argv =
+      [];
+  const
+    _location =
+      window.location;
+  const
+    _url =
+      _location.search.substring(
+        1);
+  const
+    _assignments =
+      _url.split(
+        '&');
+  for ( _result =
+          0;
         _result <
           _assignments.length;
         _result++ ) {
@@ -292,9 +292,8 @@ function
       "y";
   }
   _app_name =
-    _get(
-      "app",
-      "name");
+    _global[
+      "app_name"];
   try {
     _app_name =
       _app_name_check(
