@@ -291,11 +291,10 @@ function
       "quiet"] =
       "y";
   }
-  const
-    _app_name =
-      _get(
-        "app",
-        "name");
+  _app_name =
+    _get(
+      "app",
+      "name");
   try {
     _app_name =
       _app_name_check(

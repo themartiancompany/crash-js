@@ -384,16 +384,9 @@ function
   return _return;
 }
 
-function
-  _dirname(
-    _file_path) {
-  let
-    _dir;
-  _dir =
-    _path_module_dirname(
-      _file_path);
-  return _dir;
-}
+const
+  _dirname =
+    _path_module_dirname;
 
 function
   _block_size_check(
@@ -419,7 +412,7 @@ function
   if ( _block_size_type == "undefined" ) {
     _msg =
       "Block size undefined, setting " +
-      `default value '${_default}`
+      `default value '${_default}'.`;
     _msg_info(
       _msg);
     _block_size_get =
@@ -645,7 +638,7 @@ function
        _is_browser() ) {
     const
       _lstat_issue_uri =
-        "https://github.com/JiangJie/happy-opfs/issues/10" 
+        "https://github.com/JiangJie/happy-opfs/issues/10";
     _msg =
       "The apparent size switch " +
       "is not available because the 'lstatSync' " +
@@ -784,7 +777,7 @@ function
     else {
       _file_stat =
         _stat_function(
-          _node)
+          _node);
       _size =
         _file_stat[
           "size"];
@@ -1034,7 +1027,6 @@ async function
     _run_type,
     _method) {
   let
-    _array,
     _index,
     _msg,
     _msg_timeout,
@@ -1115,7 +1107,6 @@ async function
         function(
           _code) {
           let
-            _array,
             _msg;
           if ( _code != 0 ) {
             _msg =
@@ -1130,8 +1121,9 @@ async function
             _msg_info(
               _msg);
           }
-          _array =
-            _out.split("\n");
+          const
+            _array =
+              _out.split("\n");
           return _array;
         };
     const
@@ -1145,9 +1137,10 @@ async function
     _process.on(
       'close',
       _close);
-    _array =
-      _out.split(
-        "\n");
+    const
+      _array =
+        _out.split(
+          "\n");
     _msg_info(
       _array.length);
     return _array;
@@ -1161,9 +1154,10 @@ async function
             _args,
             { "encoding":
                 "utf-8" });
-      _array =
-        _process.stdout.split(
-          "\n");
+      const
+        _array =
+          _process.stdout.split(
+            "\n");
       return _array;
     }
     else if ( _run_type == "native" ) {
