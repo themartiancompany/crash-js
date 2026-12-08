@@ -50,6 +50,11 @@ const
   _cwd =
     _utils._cwd;
 /* global
+     _debug_check */
+const
+  _debug_check =
+    _utils._debug_check;
+/* global
      _display_error */
 const
   _display_error =
@@ -108,20 +113,25 @@ const
   _pwd =
     _cwd;
 /* global
+     _quiet_check */
+const
+  _quiet_check =
+    _utils._quiet_check;
+/* global
      _stdout */
 const
   _stdout =
     _utils._stdout;
 /* global
+     _switch_check */
+const
+  _switch_check =
+    _utils._switch_check;
+/* global
      _verbose_check */
 const
   _verbose_check =
     _utils._verbose_check;
-/* global
-     _debug_check */
-const
-  _debug_check =
-    _utils._debug_check;
 
 async function
   _require(
@@ -352,7 +362,9 @@ const
 const
   _path_module_parse =
     _path_module.parse;
-
+const
+  _path_resolve =
+    _path_module.resolve;
 const
   _basename =
     _path_module_basename;
@@ -1046,13 +1058,17 @@ async function
     _name,
     _timeout,
     _run_type,
-    _method) {
+    _method,
+    _verbose) {
   let
     _index,
     _msg,
     _msg_timeout,
     _out,
     _time_over;
+  _verbose =
+    _verbose_check(
+      _verbose);
   if ( typeof(
          _cmd) == "undefined" ||
        _cmd == "" ||
@@ -1102,15 +1118,17 @@ async function
     _method =
       "";
   }
-  _msg =
-    `Running '${_program}' ` +
-    `with arguments '${_args}' ` +
-    `in mode '${_run_mode}', ` +
-    `as task '${_name}' with run ` +
-    `method '${_run_type}' (method ` +
-    `'${_method}').`;
-  _msg_info(
-    _msg);
+  if ( _verbose === "y" ) {
+    _msg =
+      `Running '${_program}' ` +
+      `with arguments '${_args}' ` +
+      `in mode '${_run_mode}', ` +
+      `as task '${_name}' with run ` +
+      `method '${_run_type}' (method ` +
+      `'${_method}').`;
+    _msg_info(
+      _msg);
+  }
   _out =
     "";
   if ( _run_mode == "async" ) {
@@ -1253,24 +1271,36 @@ async function
 async function
   _lib_get(
     _quiet,
-    _debug) {
+    _verbose) {
   let
+    _client_is_browser,
     _lib,
     _lib_path,
     _line,
     _msg,
+    _node_path_undefined,
     _out,
     _path,
     _quiet_old,
     _words;
-  const
-    _debug_type =
-      typeof(
-        _debug);
-  if ( _debug_type == "undefined" ||
-       _debug == "" ) {
-    _debug =
-      "n";
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check' with " +
+      "arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _verbose);
+    _echo2(
+      _error);
+    throw _error;
   }
   const
     _paths =
@@ -1278,21 +1308,43 @@ async function
   const
     _global =
       _global_get();
-  const
-    _quiet_type =
-      typeof(
-        _quiet);
-  if ( _quiet_type == "undefined" ||
-       _quiet == "" ) {
+  try {
     _quiet =
-      "y";
+      _quiet_check(
+        _quiet);
   }
-  if ( typeof window === 'undefined' &&
-       ( typeof global !== 'undefined' && global.global === global ) &&
-       typeof __webpack_require__ !== 'function' ) {
-    if ( _quiet != "y" ||
-         _quiet != true ||
-         _quiet != "true" ) {
+  catch(
+    _error) {
+    _msg =
+      "Error running '_quiet_check' " +
+      "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _quiet);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  try {
+    _client_is_browser =
+      _is_browser();
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error determining if it the client " +
+      "is a browser.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  if ( ! _client_is_browser ) {
+    if ( _quiet !== "y" ) {
       _quiet_old =
         _global[
           "quiet"];
@@ -1378,9 +1430,9 @@ async function
     else {
       _msg =
         "Value of 'ldconfig -p' obtained.";
-      _msg_info(
-        _msg);
-      if ( _debug == "y" ) {
+      if ( _verbose == "y" ) {
+        _msg_info(
+          _msg);
         _echo(
           _tail);
       }
@@ -1397,34 +1449,63 @@ async function
       await _paths.add(
         _lib);
     }
-    _msg =
-      "Obtained paths.";
-    _msg_info(
-      _msg);
-    if ( _debug == "y" ) {
+    if ( _verbose == "y" ) {
+      _msg =
+        "Obtained paths:";
+      _msg_info(
+        _msg);
       _echo(
         _paths);
     }
     const
       _env =
         _env_get();
-    if ( typeof(
-           _env[
-             "NODE_PATH"]) == "undefined" ||
-         _env[
-           "NODE_PATH"] == "" ) {
-      const
+    const
+      _node_path =
+        _env[
+          "NODE_PATH"];
+    const
+      _node_path_env_type =
+        typeof(
+          _node_path);
+    if ( _node_path_env_type === "undefined" ) {
+      _node_path_undefined =
+        true;
+    }
+    else if ( _node_path_env_type === "string" ) {
+      if ( _node_path.length < 1 ) {
+        _node_path_undefined =
+          true;
+      }
+      else {
+        _node_path_undefined =
+          false;
+      }
+    }
+    else {
+      _msg =
+        "Environment variable 'NODE_PATH' " +
+        `has type '${_node_path_env_type}' but it ` +
+        "should be a string.";
+      _msg_error(
+        _msg,
+        0);
+      throw _msg;
+    }
+    if ( _node_path_undefined ) {
+      if ( _verbose === "y" ) {
         _msg =
           "Environment variable NODE_PATH undefined.";
-      _msg_info(
-        _msg);
+        _msg_info(
+          _msg);
+      }
     }
     else {
       _lib =
-        _path_join(
-          [ _env[
-              "NODE_PATH"],
-            "../lib" ]);
+        _path_resolve(
+          _path_join(
+            [ _node_path,
+              "../lib" ]));
       if ( _file_exists(
              _lib) ) {
         _paths.add(
@@ -1726,8 +1807,10 @@ export {
     _mv,
     _os_tmpdir_get,
     _path_join,
+    _path_resolve,
     _printf,
     _pwd,
+    _quiet_check,
     _realpath,
     _require,
     _rm,
@@ -1738,6 +1821,7 @@ export {
     _spawn,
     _spawn_async,
     _stat,
+    _switch_check,
     _usr_get,
     _verbose_check
 };
@@ -1821,10 +1905,14 @@ export {
 //     _os_tmpdir_get,
 //   _path_join:
 //     _path_join,
+//   _path_resolve:
+//     _path_resolve,
 //   _printf:
 //     _printf,
 //   _pwd:
 //     _pwd,
+//   _quiet_check:
+//     _quiet_check,
 //   _realpath:
 //     _realpath,
 //   _require:
@@ -1845,6 +1933,8 @@ export {
 //     _spawn_async,
 //   _stat:
 //     _stat,
+//   _switch_check:
+//     _switch_check,
 //   _usr_get:
 //     _usr_get
 //   _verbose_check:

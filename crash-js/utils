@@ -432,80 +432,195 @@ function
 }
 
 function
-  _verbose_check(
-    _verbose) {
+  _switch_check(
+    _switch_name,
+    _switch,
+    _default) {
   let
+    _default_get,
     _msg,
-    _verbose_get;
-  const
-    _default =
-      "n";
-  _verbose_get =
+    _switch_get;
+  _default_get =
     false;
   const
-    _verbose_type =
+    _default_type =
       typeof(
-        _verbose);
-  if ( _verbose_type === "undefined" ) {
-    _msg =
-      "Verbose switch undefined, " +
-      `setting default '${_default}'.`;
-    _msg_info(
-      _msg);
-    _verbose_get =
+        _default);
+  if ( _default_type === "undefined" ) {
+    _default_get =
       true;
   }
-  else if ( _verbose_type === "string" ) {
-    if ( _verbose.length < 1 ) {
-      _msg =
-        "Verbose switch is an empty string, " +
-        `setting default '${_default}'.`;
-      _msg_info(
-        _msg);
-      _verbose_get =
+  if ( _default_type === "string" ) {
+    if ( _default.length < 1 ) {
+      _default_get =
         true;
     }
   }
-  else if ( _verbose_type === "boolean" ) {
-    if ( _verbose ) {
-      _verbose =
+  if ( _default_get ) {
+    _default =
+      "n";
+  }
+  _switch_get =
+    false;
+  const
+    _switch_type =
+      typeof(
+        _switch);
+  if ( _switch_type === "undefined" ) {
+    _msg =
+      `Switch '${_switch_name}' undefined, ` +
+      `setting default '${_default}'.`;
+    _msg_info(
+      _msg);
+    _switch_get =
+      true;
+  }
+  else if ( _switch_type === "string" ) {
+    if ( _switch.length < 1 ) {
+      _msg =
+        `Switch '${_switch_name}' is an empty string, ` +
+        `setting default '${_default}'.`;
+      _msg_info(
+        _msg);
+      _switch_get =
+        true;
+    }
+  }
+  else if ( _swtch_type === "boolean" ) {
+    if ( _switch ) {
+      _switch =
         "y";
     }
     else {
-      _verbose =
+      _switch =
         "n";
     }
   }
   else {
     _msg =
-      "Verbose switch has type " +
-      `'${_verbose_type}' but it should be a ` +
+      `Switch '${_switch}' has type ` +
+      `'${_switch_type}' but it should be a ` +
       "string with value 'y' or 'n'.";
     _msg_error(
       _msg,
       0);
     throw _msg;
   }
-  if ( _verbose_get ) {
-    _verbose =
+  if ( _switch_get ) {
+    _switch =
       _default;
   }
-  if ( _verbose !== "y" &&
-       _verbose !== "n" ) {
+  if ( _switch !== "y" &&
+       _switch !== "n" ) {
     _msg =
-      "The verbose switch should have " +
+      `The switch '${_switch}' should have ` +
       "value 'y' or 'n'.";
     _msg_error(
       _msg,
       0);
     throw _msg;
   }
+  return _switch;
+}
+
+function
+  _verbose_check(
+    _verbose) {
+  const
+    _switch_check_args = [
+      "verbose",
+      _verbose,
+      "n"
+    ];
+  try {
+    _verbose =
+      _switch_check.apply(
+        null,
+        _switch_check_args);
+  }
+  catch(
+    _error) {
+    const
+      _msg =
+        "Error running '_switch_check' " +
+        "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _switch_check_args);
+    _echo2(
+      _error);
+    throw _error;
+  }
   return _verbose;
 }
 
-const
-  _debug_check =
-    _verbose_check;
+function
+  _debug_check(
+    _debug) {
+  const
+    _switch_check_args = [
+      "debug",
+      _debug,
+      "n"
+    ];
+  try {
+    _debug =
+      _switch_check.apply(
+        null,
+        _switch_check_args);
+  }
+  catch(
+    _error) {
+    const
+      _msg =
+        "Error running '_switch_check' " +
+        "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _switch_check_args);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  return _debug;
+}
+
+function
+  _quiet_check(
+    _quiet) {
+  const
+    _switch_check_args = [
+      "quiet",
+      _quiet,
+      "y"
+    ];
+  try {
+    _quiet =
+      _switch_check.apply(
+        null,
+        _switch_check_args);
+  }
+  catch(
+    _error) {
+    const
+      _msg =
+        "Error running '_switch_check' " +
+        "with arguments:";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _switch_check_args);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  return _quiet;
+}
 
 // ES module export
 
@@ -530,7 +645,9 @@ export {
   _msg_warning,
   _print,
   _pwd,
+  _quiet_check,
   _stdout,
+  _switch_check,
   _verbose_check
 };
 
@@ -577,8 +694,12 @@ export {
 //     _print,
 //   _pwd:
 //     _pwd,
+//   _quiet_check:
+//     _quiet_check,
 //   _stdout:
 //     _stdout,
+//   _switch_check:
+//     _switch_check,
 //   _verbose_check:
 //     _verbose_check
 // };

@@ -205,6 +205,11 @@ const
   _path_join =
     _fs_utils_module._path_join;
 /* global
+     _path_resolve */
+const
+  _path_resolve =
+    _fs_utils_module._path_resolve;
+/* global
      _printf */
 const
   _printf =
@@ -275,6 +280,16 @@ const
 const
   _os_tmpdir =
     await _fs_utils_module._os_tmpdir_get();
+/* global
+     _quiet_check */
+const
+  _quiet_check =
+    _fs_utils_module._quiet_check;
+/* global
+     _switch_check */
+const
+  _switch_check =
+    _fs_utils_module._switch_check;
 /* global
      _verbose_check */
 const
@@ -1417,6 +1432,7 @@ export {
   _mv,
   _override_set,
   _path_join,
+  _path_resolve,
   _print,
   _printf,
   _process_argv,
@@ -1425,6 +1441,7 @@ export {
   _process_exit,
   _process_pwd,
   _pwd,
+  _quiet_check,
   _range,
   _realpath,
   _require,
@@ -1439,6 +1456,7 @@ export {
   _spawn_async,
   _spawn,
   _stat,
+  _switch_check,
   _to_bash_ass_array,
   _usr_get,
   _verbose_check,
@@ -1565,6 +1583,8 @@ export {
 //     _override_set,
 //   _path_join:
 //     _path_join,
+//   _path_resolve:
+//     _path_resolve,
 //   _printf:
 //     _printf,
 //   _process_argv:
@@ -1579,6 +1599,8 @@ export {
 //     _process_pwd,
 //   _pwd:
 //     _pwd,
+//   _quiet_check:
+//     _quiet_check,
 //   _range:
 //     _range,
 //   _realpath:
@@ -1607,6 +1629,8 @@ export {
 //     _spawn,
 //   _stat:
 //     _stat,
+//   _switch_check:
+//     _switch_check,
 //   _to_bash_ass_array:
 //     _to_bash_ass_array,
 //   _usr_get:
