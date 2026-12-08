@@ -1076,8 +1076,9 @@ async function
     _msg =
       "No command given in input.";
     _msg_error(
-        _msg,
-        1);
+      _msg,
+      0);
+    throw _msg;
   }
   const
     _program =
@@ -1152,7 +1153,8 @@ async function
               `Process exited with code '${_code}'`;
             _msg_error(
               _msg,
-              1);
+              0);
+            throw _msg;
           }
           else {
             _msg =

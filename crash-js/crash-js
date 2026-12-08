@@ -680,7 +680,8 @@ function
         "detected.";
       _msg_error(
         _msg,
-        1);
+        0);
+      throw _msg;
     }
     else if ( 0 < _array_content.length ) {
       _array =
@@ -692,7 +693,8 @@ function
         "No arrays found in input string.";
       _msg_error(
         _msg,
-        1);
+        0);
+      throw _msg;
     }
     _keys_re =
       new RegExp(
@@ -731,7 +733,8 @@ function
           `'${_array_name}'.`;
         _msg_error(
           _msg,
-          1);
+          0);
+        throw _msg;
       }
       else if ( 0 < _value_assignment_matches.length ) {
         _value_assignment =
@@ -743,7 +746,8 @@ function
           `No values found for key '${_key}'.`;
         _msg_error(
           _msg,
-          1);
+          0);
+        throw _msg;
       }
       _value =
         _value_assignment.replace(
@@ -897,7 +901,8 @@ function
         "'variable' arguments must be non-empty";
     _msg_error(
       _msg,
-      1);
+      0);
+    throw _msg;
   }
   if ( _value_type === "undefined" ) {
     _value =
