@@ -1178,7 +1178,7 @@ async function
                       return;
                     },
                     _timeout,
-                    "hurr")
+                    "hurr");
                 });
           if ( _method != "" ) {
             _out =
@@ -1356,7 +1356,7 @@ async function
     }
     else {
       _msg =
-        "Value of 'ldconfig -p' obtained."
+        "Value of 'ldconfig -p' obtained.";
       _msg_info(
         _msg);
       if ( _debug == "y" ) {
@@ -1525,6 +1525,13 @@ async function
     }
     catch(
       _error) {
+      _msg =
+        "Error running '_mkdtemp'.";
+      _msg_error(
+        _msg,
+        0);
+      _echo2(
+        _error);
       throw _error;
     }
   }

@@ -316,7 +316,7 @@ function
       _template =
         _msg_template(
           "INFO",
-          app_name);
+          _app_name);
     const
       _out =
         _template.replaceAll(
