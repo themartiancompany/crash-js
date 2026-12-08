@@ -53,10 +53,6 @@ export default defineConfig([
      _ignores,
    files:
      [ "**/*.{js,mjs,cjs}",
-       `${_project}/*`,
-       `${_project}/${_project}`,
-       `${_project}/fs-utils`,
-       `${_project}/utils`,
      ],
    plugins:
      { js },
@@ -85,6 +81,9 @@ export default defineConfig([
    files:
      [ "**/*.{js,mjs,cjs}",
        `**/${_project}/*`,
+       `${_project}/${_project}`,
+       `${_project}/fs-utils`,
+       `${_project}/utils`,
      ],
    plugins:
      { js },
