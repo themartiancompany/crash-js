@@ -353,16 +353,9 @@ const
   _path_module_parse =
     _path_module.parse;
 
-function
-  _basename(
-    _file_path) {
-  let
-    _dir;
-  _dir =
-    _path_module_basename(
-      _file_path);
-  return _dir;
-}
+const
+  _basename =
+    _path_module_basename;
 
 function
   _dir_exists(
@@ -436,7 +429,7 @@ function
     if ( _block_size.length < 1 ) {
       _msg =
         "Block size is an empty string, setting " +
-        `default value '${_default}`
+        `default value '${_default}'.`;
       _msg_info(
         _msg);
       _block_size_get =
@@ -488,7 +481,7 @@ function
       if ( _block_size_keys.length < 1 ) {
         _msg =
           "Block size is an empty object, setting " +
-          `default value '${_default}`
+          `default value '${_default}'.`;
         _msg_info(
           _msg);
         _block_size_get =
@@ -651,7 +644,7 @@ function
   if ( _apparent_size === "y" &&
        _is_browser() ) {
     const
-      _lstat_issue_url =
+      _lstat_issue_uri =
         "https://github.com/JiangJie/happy-opfs/issues/10" 
     _msg =
       "The apparent size switch " +
@@ -660,7 +653,7 @@ function
       "nor in 'OPFS Tools', so it's not implemented in " +
       "The Martian Company OPFS module as well. " +
       "For more information about this issue, " +
-      "consult the following resource: " +
+      "consult the following resource:\n" +
       `${_lstat_issue_uri}`;
     _msg_error(
       _msg,
@@ -761,7 +754,7 @@ function
       // sizes, for how small they are.
       _file_stat =
         _stat_function(
-          _node)
+          _node);
       _size =
         _file_stat[
           "size"];
@@ -808,9 +801,9 @@ function
     }
   }
   if ( _block_size > 1 ) {
-    _out =
+    _total =
       _total /
-        _block_size
+        _block_size;
   }
   const
     _out = [
@@ -843,14 +836,14 @@ function
   _file_exists(
     _path) {
   let
-    _exists,
     _return;
   _return =
     false;
-  _exists =
-    _fs_exists_sync(
-      _path);
-  if (_exists) {
+  const
+    _exists =
+      _fs_exists_sync(
+        _path);
+  if ( _exists ) {
     _return =
       true;
   }
@@ -958,15 +951,14 @@ function
 function
   _json_read(
     _json_path) {
-  let
-    _json_str,
-    _json;
-  _json_str =
-    _file_read(
-      _json_path);
-  _json =
-    _json_parse(
-      _json_str);
+  const
+    _json_str =
+      _file_read(
+        _json_path);
+  const
+    _json =
+      _json_parse(
+        _json_str);
   return _json;
 }
 
@@ -1309,13 +1301,15 @@ async function
          _run_args);
     }
     catch(
-      _exception) {
+      _error) {
       _msg =
-        _exception;
+        "Error running 'ldconfig -p'.";
       _msg_error(
-        _exception,
+        _msg,
         0);
-      throw _exception;
+      _echo2(
+        _error);
+      throw _error;
     }
     const
       _out_type =
@@ -1494,13 +1488,17 @@ async function
        _prefix == "" ) {
     _msg =
       "Prefix undefined, auto-detecting.";
+    _msg_info(
+      _msg);
     _prefix_get =
       true;
   }
   else if ( _prefix_type === "string" ) {
     if ( _prefix.length < 1 ) {
       _msg =
-        "Prefix undefined, auto-detecting.";
+        "Prefix is an empty string, auto-detecting.";
+      _msg_info(
+        _msg);
       _prefix_get =
         true;
     }
@@ -1540,10 +1538,12 @@ async function
     _msg =
       "It only supports creating " +
       "temporary directories.";
-    console.error(
-      _msg);
-    _exit(
-      1);
+    _msg_error(
+      _msg,
+      0);
+    // _exit(
+    //   1);
+    throw _msg;
   }
 }
 

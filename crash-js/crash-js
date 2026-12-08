@@ -750,11 +750,13 @@ function
   _to_bash_ass_array(
     _object) {
   let
+    _array_assignment,
+    _array_assignment_string,
     _array_declaration,
     _array_name,
-    _array_assignment,
     _index,
     _key,
+    _key_assignment,
     _key_declaration,
     _object_keys,
     _return,
@@ -853,11 +855,21 @@ function
     _obj,
     _var,
     _value) {
-  if ( ( typeof(
-           _obj) === "undefined" ||
+  const
+    _obj_type =
+      typeof(
+        _obj);
+  const
+    _var_type =
+      typeof(
+        _var);
+  const
+    _value_type =
+      typeof(
+        _value);
+  if ( ( _obj_type === "undefined" ||
          _obj == "" ) &&
-       ( typeof(
-           _var) === "undefined" ||
+       ( _var_type === "undefined" ||
          _var == "" ) ) {
     const
       _msg =
@@ -867,11 +879,17 @@ function
       _msg,
       1);
   }
-  if ( typeof(
-         _value) === "undefined" ) {
+  if ( _value_type === "undefined" ) {
     _value =
       "";
   }
+  const
+    _out = [
+      _obj,
+      _var,
+      _value
+    ];
+  return _out;
 }
 
 /* global
@@ -1007,13 +1025,13 @@ function
     //       _default)
     //   }
     // }
-    if ( _value_current_type == "undefined" ||
-              _value_current == "" ) {
+    if ( _value_current_type === "undefined" ||
+              _value_current === "" ) {
       // if ( _default != "" ) {
         _set(
           _obj,
           _var,
-          _default)
+          _default);
       // }
     }
   }
@@ -1165,13 +1183,13 @@ function
     _chmod_output =
       _chmod(
         _path,
-        _directory_permission);
+        _directory_permissions);
   }
   catch(
     _error) {
     _msg =
       "Error setting permissions " +
-      `${_directory_permission}' ` +
+      `${_directory_permissions}' ` +
       `on directory at location '${_path}'.`;
     _msg_error(
       _msg,
