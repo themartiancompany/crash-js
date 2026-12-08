@@ -472,6 +472,22 @@ const
     _cache_get;
 
 function
+  _data_dir_get(
+    _app) {
+  const
+    _home =
+      _homedir_get();
+  const
+    _data_dir =
+      _path_join(
+        _home,
+        ".local",
+        "share",
+        _app);
+  return _data_dir;
+}
+
+function
   _enumerate(
     _iterable) {
   let
@@ -1220,13 +1236,68 @@ function
 }
 
 function
+  _data_dir_user_init(
+    _app) {
+  let
+    _mkdir_user_private_output,
+    _msg;
+  const
+    _directory_permissions =
+      "700";
+  const
+    _data_dir =
+      _data_dir_get(
+        _app);
+  try {
+    _mkdir_user_private_output =
+      _mkdir_user_private(
+        _data_dir);
+  }
+  catch(
+    _error) {
+    _msg =
+      `Error creating '${_app}' ` +
+      "application data directory " +
+      `'${_data_dir}'.`;
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
+  }
+  const
+    _output = [
+      _data_dir,
+      _mkdir_user_private_output
+    ];
+  return _output;
+}
+
+function
   _app_user_init(
     _app) {
-  _config_dir_user_init(
-    _app);
-  _cache_user_init(
-    _app);
+  const
+    _dirs =
+      {};
+  [ _dirs[
+      "config"] ] =
+    _config_dir_user_init(
+      _app);
+  [ _dirs[
+      "cache"] ] =
+    _cache_user_init(
+      _app);
+  [ _dirs[
+      "data"] ] =
+    _data_dir_user_init(
+      _app);
+  return _dirs;
 }
+
+const
+  _xdg_user_dirs =
+    _app_user_init;
 
 function
   _verbose_check(
@@ -1326,6 +1397,8 @@ export {
   _config_dir_user_init,
   _cp,
   _cwd,
+  _data_dir_get,
+  _data_dir_user_init,
   _debug_check,
   _dir_exists,
   _dirname,
@@ -1397,6 +1470,7 @@ export {
   _to_bash_ass_array,
   _usr_get,
   _verbose_check,
+  _xdg_user_dirs,
   _yargv_get
 };
 

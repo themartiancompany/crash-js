@@ -2,7 +2,7 @@
   "name":
     "crash-js",
   "version":
-    "1000000000000037.1000000000000001.1000000000000001",
+    "1000000000000038.1000000000000001.1000000000000001",
   "description":
     "Crash Javascript library.",
   "funding":
@@ -66,19 +66,19 @@
     "compression":
       "^1.8.2",
     "crash-js-webpack":
-      "^0.0.86",
+      "^0.0.97",
     "eslint":
-      "^10.14.0",
+      "^10.15.0",
     "@eslint/js":
       "^10.0.1",
     "globals":
       "^17.3.0",
     "minimatch":
-      "^11.0.4",
+      "^11.0.11",
     "safely-serve":
-      "^0.0.26",
+      "^0.0.27",
     "webpack":
-      "^5.109.2",
+      "^5.113.0",
     "webpack-cli":
       "^7.2.2"
   },
@@ -100,7 +100,7 @@
     "libcrash-js":
       "./crash-js/crash-js",
     "minimatch":
-      "^11.0.4"
+      "^11.0.11"
   },
   "yargs": {
     "parse-numbers":
