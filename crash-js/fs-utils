@@ -972,6 +972,7 @@ function
     _out =
       _file_write(
         _json_path,
+        _json_str);
   return _out;
 }
 
