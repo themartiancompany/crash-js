@@ -435,7 +435,8 @@ function
   _switch_check(
     _switch_name,
     _switch,
-    _default) {
+    _default,
+    _debug) {
   let
     _default_get,
     _msg,
@@ -446,6 +447,18 @@ function
     _default_type =
       typeof(
         _default);
+  const
+    _global =
+      _global_get();
+  const
+    _debug_type =
+      typeof(
+        _debug);
+  if ( _debug_type === "undefined" ) {
+    _debug =
+      _global[
+        "debug"];
+  }
   if ( _default_type === "undefined" ) {
     _default_get =
       true;
@@ -467,21 +480,25 @@ function
       typeof(
         _switch);
   if ( _switch_type === "undefined" ) {
-    _msg =
-      `Switch '${_switch_name}' undefined, ` +
-      `setting default '${_default}'.`;
-    _msg_info(
-      _msg);
+    if ( _debug === "y" ) {
+      _msg =
+        `Switch '${_switch_name}' undefined, ` +
+        `setting default '${_default}'.`;
+      _msg_info(
+        _msg);
+    }
     _switch_get =
       true;
   }
   else if ( _switch_type === "string" ) {
     if ( _switch.length < 1 ) {
-      _msg =
-        `Switch '${_switch_name}' is an empty string, ` +
-        `setting default '${_default}'.`;
-      _msg_info(
-        _msg);
+      if ( _debug === "y" ) {
+        _msg =
+          `Switch '${_switch_name}' is an empty string, ` +
+          `setting default '${_default}'.`;
+        _msg_info(
+          _msg);
+      }
       _switch_get =
         true;
     }
@@ -525,12 +542,22 @@ function
 
 function
   _verbose_check(
-    _verbose) {
+    _verbose,
+    _debug) {
+  const
+    _debug_type =
+      typeof(
+        _debug);
+  if ( _debug_type === "undefined" ) {
+    _debug =
+      "n";
+  }
   const
     _switch_check_args = [
       "verbose",
       _verbose,
-      "n"
+      "n",
+      _debug,
     ];
   try {
     _verbose =
