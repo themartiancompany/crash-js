@@ -532,7 +532,7 @@ function
   const
     _end_type =
       typeof(
-        _end)
+        _end);
   if ( _end_type === 'undefined' ) {
     _end =
       _start;
@@ -750,10 +750,15 @@ function
   _to_bash_ass_array(
     _object) {
   let
+    _array_declaration,
+    _array_name,
+    _array_assignment,
     _index,
     _key,
     _key_declaration,
-    _return;
+    _object_keys,
+    _return,
+    _value;
   _return = [
     "#!/usr/bin/env bash"
   ];

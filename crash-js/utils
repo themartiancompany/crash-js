@@ -27,6 +27,9 @@
  *     If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* eslint-disable
+     no-unused-vars */
+
 const
   _process_module =
     await import(
@@ -349,10 +352,7 @@ function
     _msg,
     _exit_code) {
   let
-    _app_name,
-    _template,
-    _msg,
-    _out;
+    _app_name;
   const
     _global =
       _global_get();
@@ -377,14 +377,16 @@ function
   _exit_code =
     String(
       _exit_code);
-  _template =
-    _msg_template(
-      "ERROR",
-      _app_name);
-  _out =
-    _template.replaceAll(
-      "{_msg}",
-      _msg);
+  const
+    _template =
+      _msg_template(
+        "ERROR",
+        _app_name);
+  const
+    _out =
+      _template.replaceAll(
+        "{_msg}",
+        _msg);
   if ( _exit_code === "1" ) {
     _echo2(
       _out);
@@ -401,14 +403,8 @@ function
   _msg_info_obj(
     _name,
     _obj) {
-  let
-    _template,
-    _partial,
-    _msg;
-  _msg =
-    `${_name}: '${_obj}'`;
   _msg_info(
-    _msg);
+    `${_name}: '${_obj}'`);
 }
 
 function

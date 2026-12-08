@@ -27,6 +27,9 @@
  *     If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* eslint-disable
+     no-unused-vars */
+
 const
   _utils =
     await import(
@@ -125,6 +128,7 @@ async function
     _module_name,
     _quiet) {
   let
+    _dir,
     _exception,
     _found,
     _module,
@@ -819,19 +823,18 @@ function
 function
   _ext_rm(
     _path) {
-  let
-    _dir,
-    _name,
-    _paths;
-  _dir =
-    _path_module_parse(
-      _path).dir;
-  _name =
-    _path_module_parse(
-      _path).name;
-  _paths = [
-    _dir,
-    _name];
+  const
+    _dir =
+      _path_module_parse(
+        _path).dir;
+  const
+    _name =
+      _path_module_parse(
+        _path).name;
+  const
+    _paths = [
+      _dir,
+      _name];
   return _path_join(
     _paths); 
 }
@@ -1607,12 +1610,11 @@ function
 function
   _path_join(
     _paths) {
-  let
-    _path;
-  _path =
-    _path_module_join.apply(
-      null,
-      _paths);
+  const
+    _path =
+      _path_module_join.apply(
+        null,
+        _paths);
   return _path;
 }
 
@@ -1658,6 +1660,7 @@ async function
     _usr =
       _dirname(
         _lib);
+  return _usr;
 }
 
 // ES export
