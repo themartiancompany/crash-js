@@ -272,6 +272,8 @@ function
 function
   _msg_info(
     _msg) {
+  let
+    _app_name;
   const
     _global =
       _global_get();
@@ -288,6 +290,28 @@ function
     _global[
       "quiet"] =
       "y";
+  }
+  const
+    _app_name =
+      _get(
+        "app",
+        "name");
+  try {
+    _app_name =
+      _app_name_check(
+        _app_name);
+  }
+  catch(
+    _error) {
+    const
+      _msg =
+        "Error running '_app_name_check'.";
+    _msg_error(
+      _msg,
+      0);
+    _echo2(
+      _error);
+    throw _error;
   }
   if ( _quiet == "n" ) {
     const
@@ -324,6 +348,8 @@ function
     _msg =
       "Application name is undefined, " +
       "setting empty value.";
+    _msg_info(
+      _msg);
     _app_name_get =
       true;
   }
