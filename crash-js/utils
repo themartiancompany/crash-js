@@ -359,6 +359,82 @@ function
     _msg);
 }
 
+function
+  _verbose_check(
+    _verbose) {
+  let
+    _msg,
+    _verbose_get;
+  const
+    _default =
+      "n";
+  _verbose_get =
+    false;
+  const
+    _verbose_type =
+      typeof(
+        _verbose);
+  if ( _verbose_type === "undefined" ) {
+    _msg =
+      "Verbose switch undefined, " +
+      `setting default '${_default}'.`;
+    _msg_info(
+      _msg);
+    _verbose_get =
+      true;
+  }
+  else if ( _verbose_type === "string" ) {
+    if ( _verbose.length < 1 ) {
+      _msg =
+        "Verbose switch is an empty string, " +
+        `setting default '${_default}'.`;
+      _msg_info(
+        _msg);
+      _verbose_get =
+        true;
+    }
+  }
+  else if ( _verbose_type === "boolean" ) {
+    if ( _verbose ) {
+      _verbose =
+        "y";
+    }
+    else {
+      _verbose =
+        "n";
+    }
+  }
+  else {
+    _msg =
+      "Verbose switch has type " +
+      `'${_verbose_type}' but it should be a ` +
+      "string with value 'y' or 'n'.";
+    _msg_error(
+      _msg,
+      0);
+    throw _msg;
+  }
+  if ( _verbose_get ) {
+    _verbose =
+      _default;
+  }
+  if ( _verbose !== "y" &&
+       _verbose !== "n" ) {
+    _msg =
+      "The verbose switch should have " +
+      "value 'y' or 'n'.";
+    _msg_error(
+      _msg,
+      0);
+    throw _msg;
+  }
+  return _verbose;
+}
+
+const
+  _debug_check =
+    _verbose_check;
+
 // ES module export
 
 export {
@@ -366,6 +442,7 @@ export {
   _argv_url_get,
   _cd,
   _cwd,
+  _debug_check,
   _display_error,
   _echo,
   _echo2,
@@ -381,7 +458,8 @@ export {
   _msg_warning,
   _print,
   _pwd,
-  _stdout
+  _stdout,
+  _verbose_check
 };
 
 // Common Javascript export
@@ -395,6 +473,8 @@ export {
 //     _cd,
 //   _cwd:
 //     _cwd,
+//   _debug_check:
+//     _debug_check,
 //   _display_error:
 //     _display_error,
 //   _echo:
@@ -427,4 +507,6 @@ export {
 //     _pwd,
 //   _stdout:
 //     _stdout,
+//   _verbose_check:
+//     _verbose_check
 // };

@@ -109,6 +109,16 @@ const
 const
   _stdout =
     _utils._stdout;
+/* global
+     _verbose_check */
+const
+  _verbose_check =
+    _utils._verbose_check;
+/* global
+     _debug_check */
+const
+  _debug_check =
+    _utils._debug_check;
 
 async function
   _require(
@@ -660,7 +670,8 @@ function
   _du(
     _path,
     _block_size,
-    _apparent_size) {
+    _apparent_size,
+    _verbose) {
   let
     _node,
     _dir,
@@ -672,6 +683,20 @@ function
     _sub_node,
     _sub_node_path,
     _total;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    throw _error;
+  }
   try {
     _block_size =
       _block_size_check(
@@ -719,12 +744,14 @@ function
       _stack.pop();
     if ( _is_dir(
            _node) ) {
-      _msg =
-        `Node '${_node}' ` +
-        "is a directory, adding its content to " +
-        "the stack.";
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          `Node '${_node}' ` +
+          "is a directory, adding its content to " +
+          "the stack.";
+        _msg_info(
+          _msg);
+      }
       // I suppose it makes sense to add
       // to the total also the directories
       // sizes, for how small they are.
@@ -736,12 +763,14 @@ function
           "size"];
       _total =
         _total + _size;
-      _msg =
-        `Node '${_node}' is a file ` +
-        `adding to total its size '${_size}'. ` +
-        `Current total '${_total}'.`;
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          `Node '${_node}' is a file ` +
+          `adding to total its size '${_size}'. ` +
+          `Current total '${_total}'.`;
+        _msg_info(
+          _msg);
+      }
       _dir_contents =
         _ls(
           _node);
@@ -764,12 +793,14 @@ function
           "size"];
       _total =
         _total + _size;
-      _msg =
-        `Node '${_node}' is a file ` +
-        `adding to total its size '${_size}'. ` +
-        `Current total '${_total}'.`;
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          `Node '${_node}' is a file ` +
+          `adding to total its size '${_size}'. ` +
+          `Current total '${_total}'.`;
+        _msg_info(
+          _msg);
+      }
     }
   }
   if ( _block_size > 1 ) {
@@ -1641,6 +1672,7 @@ export {
     _cd,
     _cp,
     _cwd,
+    _debug_check,
     _dir_exists,
     _dirname,
     _display_error,
@@ -1680,7 +1712,8 @@ export {
     _spawn,
     _spawn_async,
     _stat,
-    _usr_get
+    _usr_get,
+    _verbose_check
 };
 
 // Common Javascript export
@@ -1704,6 +1737,8 @@ export {
 //     _cp,
 //   _cwd:
 //     _cwd,
+//   _debug_check:
+//     _debug_check,
 //   _dir_exists:
 //     _dir_exists,
 //   _dirname:
@@ -1784,4 +1819,6 @@ export {
 //     _stat,
 //   _usr_get:
 //     _usr_get
+//   _verbose_check:
+//     _verbose_check
 // };

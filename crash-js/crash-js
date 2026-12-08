@@ -82,6 +82,11 @@ const
   _cwd =
     _fs_utils_module._cwd;
 /* global
+     _debug_check */
+const
+  _debug_check =
+    _fs_utils_module._debug_check;
+/* global
      _dir_exists */
 const
   _dir_exists =
@@ -262,6 +267,11 @@ const
 const
   _os_tmpdir =
     await _fs_utils_module._os_tmpdir_get();
+/* global
+     _verbose_check */
+const
+  _verbose_check =
+    _fs_utils_module._verbose_check;
 /* global
      _utils */
 const
@@ -1298,82 +1308,6 @@ function
 const
   _xdg_user_dirs =
     _app_user_init;
-
-function
-  _verbose_check(
-    _verbose) {
-  let
-    _msg,
-    _verbose_get;
-  const
-    _default =
-      "n";
-  _verbose_get =
-    false;
-  const
-    _verbose_type =
-      typeof(
-        _verbose);
-  if ( _verbose_type === "undefined" ) {
-    _msg =
-      "Verbose switch undefined, " +
-      `setting default '${_default}'.`;
-    _msg_info(
-      _msg);
-    _verbose_get =
-      true;
-  }
-  else if ( _verbose_type === "string" ) {
-    if ( _verbose.length < 1 ) {
-      _msg =
-        "Verbose switch is an empty string, " +
-        `setting default '${_default}'.`;
-      _msg_info(
-        _msg);
-      _verbose_get =
-        true;
-    }
-  }
-  else if ( _verbose_type === "boolean" ) {
-    if ( _verbose ) {
-      _verbose =
-        "y";
-    }
-    else {
-      _verbose =
-        "n";
-    }
-  }
-  else {
-    _msg =
-      "Verbose switch has type " +
-      `'${_verbose_type}' but it should be a ` +
-      "string with value 'y' or 'n'.";
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  if ( _verbose_get ) {
-    _verbose =
-      _default;
-  }
-  if ( _verbose !== "y" &&
-       _verbose !== "n" ) {
-    _msg =
-      "The verbose switch should have " +
-      "value 'y' or 'n'.";
-    _msg_error(
-      _msg,
-      0);
-    throw _msg;
-  }
-  return _verbose;
-}
-
-const
-  _debug_check =
-    _verbose_check;
 
 // ES module export
 
