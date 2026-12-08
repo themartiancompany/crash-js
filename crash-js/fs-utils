@@ -914,16 +914,20 @@ function
     _path,
     _content,
     _append) {
+  let
+    _out;
   try {
     if ( _append === true ) {
-      _file_append(
-        _path,
-        _content);
+      _out =
+        _file_append(
+          _path,
+          _content);
     }
     else {
-      _fs_write_file_sync(
-        _path,
-        _content);
+      _out =
+        _fs_write_file_sync(
+          _path,
+          _content);
     }
   }
   catch(
@@ -939,6 +943,7 @@ function
       _error);
      throw _error;
   }
+  return _out;
 }
 
 function
@@ -953,6 +958,21 @@ function
       _json_parse(
         _json_str);
   return _json;
+}
+
+function
+  _json_write(
+    _json_path,
+    _json) {
+  const
+    _json_str =
+      _json_display(
+        _json);
+  const
+    _out =
+      _file_write(
+        _json_path,
+  return _out;
 }
 
 async function
@@ -1695,6 +1715,7 @@ export {
     _is_browser,
     _json_display,
     _json_read,
+    _json_write,
     _lib_get,
     _ls,
     _mkdir,
@@ -1777,6 +1798,8 @@ export {
 //     _json_display,
 //   _json_read:
 //     _json_read,
+//   _json_write:
+//     _json_write,
 //   _is_browser:
 //     _is_browser,
 //   _lib_get:
