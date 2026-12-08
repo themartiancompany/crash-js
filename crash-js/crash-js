@@ -27,6 +27,9 @@
  *     If not, see <https://www.gnu.org/licenses/>.
  */
 
+/* eslint-disable
+     no-unused-vars */
+
 const
   _fs_utils_module =
     await import(
@@ -363,12 +366,12 @@ async function
 
 function
   _app_name_get() {
-  let
-    _filename;
-  _filename =
-    _basename(
-      __filename);
-  return _filename;
+  // TODO:
+  //   This '__filename' variable is not 
+  //   defined in all environments, it should
+  //   be fixed.
+  return _basename(
+    __filename);
 }
 
 async function
@@ -425,7 +428,7 @@ function
   // Assume UTC
   const
     _zone =
-      "0000"
+      "0000";
   const
     _date_human =
       `${_year}-${_month}-${_day}T${_time}+${_zone}`;
@@ -516,6 +519,8 @@ function
     ];
     _output.push(
       _couple);
+    _index =
+      _index + 1;
   }
   return _output;
 }
@@ -524,24 +529,27 @@ function
   _range(
     _start,
     _end) {
-  let
-    _length;
-  if ( typeof(
-         _end) === 'undefined' ) {
+  const
+    _end_type =
+      typeof(
+        _end)
+  if ( _end_type === 'undefined' ) {
     _end =
       _start;
     _start =
       0;
   }
-  _length =
-    _end -
-    _start;
+  const
+    _length =
+      _end -
+      _start;
   if ( _length < 0 ) {
-    _msg =
-      `Second argument 'end' ` +
-      `is greater than first ` +
-      `argument 'start', returning ` +
-      `empty list.`;
+    const
+      _msg =
+        `Second argument 'end' ` +
+        `is greater than first ` +
+        `argument 'start', returning ` +
+        `empty list.`;
     _msg_warning(
       _msg);
     return [];
@@ -557,16 +565,17 @@ function
     _start,
     _end) {
   let
-    _item,
-    _list;
-  _list =
-    [];
+    _item;
+  const
+    _list =
+      [];
   if ( _end < _start ) {
-    _msg =
-      `Second argument 'end' ` +
-      `is greater than first ` +
-      `argument 'start', returning ` +
-      `empty list.`;
+    const
+      _msg =
+        `Second argument 'end' ` +
+        `is greater than first ` +
+        `argument 'start', returning ` +
+        `empty list.`;
     _msg_warning(
       _msg);
     return _list;
@@ -965,7 +974,7 @@ function
     _override_defined =
       Object.keys(
         _global).includes(
-          `override_${_obj}_${_var}`)
+          `override_${_obj}_${_var}`);
   if ( _override_defined ) {
     _set(
       _obj,

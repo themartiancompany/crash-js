@@ -57,7 +57,7 @@ const
     _process[
       "env"];
 /* global
-     _env */
+     _env_get */
 const
   _env_get =
     _process[
@@ -303,12 +303,55 @@ function
 }
 
 function
+  _app_name_check(
+    _app_name) {
+  let
+    _app_name_get,
+    _msg;
+  const
+    _default =
+      "";
+  _app_name_get =
+    false;
+  const
+    _app_name_type =
+      typeof(
+        _app_name);
+  if ( _app_name_type === "undefined" ) {
+    _msg =
+      "Application name is undefined, " +
+      "setting empty value.";
+    _app_name_get =
+      true;
+  }
+  else if ( _app_name_type === "string" ) {
+    true;
+  }
+  else {
+    _msg =
+      "Application name has type " +
+      `'${_app_name_type}' but it should be ` +
+      "a string.";
+    _msg_error(
+      _msg,
+      0);
+    throw _msg;
+  }
+  if ( _app_name_get ) {
+    _app_name =
+      _default;
+  }
+  return _app_name;
+}
+
+function
   _msg_error(
     _msg,
     _exit_code) {
   let
     _app_name,
     _template,
+    _msg,
     _out;
   const
     _global =
@@ -316,11 +359,20 @@ function
   _app_name =
     _global[
       "app_name"];
-  if ( typeof(
-         _app_name) == "undefined" ||
-         _app_name == "" ) {
+  try {
     _app_name =
-      "";
+      _app_name_check(
+        _app_name);
+  }
+  catch(
+    _error) {
+    _msg =
+      "[crash-js] ERROR: Error running '_app_name_check'.";
+    _echo2(
+      _msg); 
+    _echo2(
+      _error);
+    throw _error;
   }
   _exit_code =
     String(
@@ -334,7 +386,7 @@ function
       "{_msg}",
       _msg);
   if ( _exit_code === "1" ) {
-    console.error(
+    _echo2(
       _out);
     _exit(
       1);
