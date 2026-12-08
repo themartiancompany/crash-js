@@ -486,7 +486,7 @@ function
         true;
     }
   }
-  else if ( _swtch_type === "boolean" ) {
+  else if ( _switch_type === "boolean" ) {
     if ( _switch ) {
       _switch =
         "y";
