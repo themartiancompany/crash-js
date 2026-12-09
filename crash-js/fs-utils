@@ -1346,14 +1346,14 @@ async function
     throw _error;
   }
   if ( ! _client_is_browser ) {
-    if ( _quiet !== "y" ) {
-      _quiet_old =
-        _global[
-          "quiet"];
-      // _global[
-      //   "quiet"] =
-      //   "y";
-    }
+    // if ( _quiet !== "y" ) {
+    //   _quiet_old =
+    //     _global[
+    //       "quiet"];
+    //   // _global[
+    //   //   "quiet"] =
+    //   //   "y";
+    // }
     const
       _run_args = [
         "sync",      // run mode
@@ -1361,7 +1361,8 @@ async function
          "-p" ],     // command
         "lib_get",
         "spawn",
-        ""
+        "",
+        _verbose
       ];
     try {
       _out =
@@ -1400,9 +1401,9 @@ async function
         };
       throw _exception;
     }
-    _global[
-      "quiet"] =
-      _quiet_old;
+    // _global[
+    //   "quiet"] =
+    //   _quiet_old;
     // console.log(_out);
     const
       _tail =
@@ -1515,11 +1516,13 @@ async function
       }
     }
     for ( _path of _paths ) {
-      _msg =
-        "System libraries directory:\n" +
-        `'${_path}'.`;
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "System libraries directory:\n" +
+          `'${_path}'.`;
+        _msg_info(
+          _msg);
+      }
       return _path;
     }
   }

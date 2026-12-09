@@ -995,6 +995,12 @@ function
   _global[
     "quiet"] =
     "y";
+  _global[
+    "verbose"] =
+    "n";
+  _global[
+    "debug"] =
+    "n";
 }
 
 function
