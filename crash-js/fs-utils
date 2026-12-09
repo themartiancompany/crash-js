@@ -402,10 +402,25 @@ const
 
 function
   _block_size_check(
-    _block_size) {
+    _block_size,
+    _verbose) {
   let
     _block_size_get,
     _msg;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    throw _error;
+  }
   // GNU do sets as default
   // 1024. We don't care because
   // we always want the exact bytes.
@@ -421,31 +436,37 @@ function
   if ( _block_size_type === "number" ) {
     true;
   }
-  if ( _block_size_type == "undefined" ) {
-    _msg =
-      "Block size undefined, setting " +
-      `default value '${_default}'.`;
-    _msg_info(
-      _msg);
+  else if ( _block_size_type == "undefined" ) {
+    if ( _verbose === "y" ) {
+      _msg =
+        "Block size undefined, setting " +
+        `default value '${_default}'.`;
+      _msg_info(
+        _msg);
+    }
     _block_size_get =
       true;
   }
   else if ( _block_size_type === "string" ) {
     if ( _block_size.length < 1 ) {
-      _msg =
-        "Block size is an empty string, setting " +
-        `default value '${_default}'.`;
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Block size is an empty string, setting " +
+          `default value '${_default}'.`;
+        _msg_info(
+          _msg);
+      }
       _block_size_get =
         true;
     }
     else {
-      _msg =
-        "Block size is a string, " +
-        "converting to a number.";
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Block size is a string, " +
+          "converting to a number.";
+        _msg_info(
+          _msg);
+      }
       const
         _block_size_num =
           Number(
@@ -470,11 +491,13 @@ function
   }
   else if ( _block_size_type === "object" ) {
     if ( _block_size === null ) {
-      _msg =
-        "Block size is 'null', " +
-        `setting default '${_default}'.`;
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Block size is 'null', " +
+          `setting default '${_default}'.`;
+        _msg_info(
+          _msg);
+      }
       _block_size_get =
         true;
     }
@@ -484,11 +507,13 @@ function
           Object.keys(
             _block_size);
       if ( _block_size_keys.length < 1 ) {
-        _msg =
-          "Block size is an empty object, setting " +
-          `default value '${_default}'.`;
-        _msg_info(
-          _msg);
+        if ( _verbose === "y" ) {
+          _msg =
+            "Block size is an empty object, setting " +
+            `default value '${_default}'.`;
+          _msg_info(
+            _msg);
+	}
         _block_size_get =
           true;
       }
@@ -542,7 +567,7 @@ function
     _msg_warning(
       _msg);
   }
-  return _default;
+  return _block_size;
 }
 
 function
@@ -579,10 +604,25 @@ function
 
 function
   _apparent_size_check(
-    _apparent_size) {
+    _apparent_size,
+    _verbose) {
   let
     _msg,
     _apparent_size_get;
+  try {
+    _verbose =
+      _verbose_check(
+        _verbose);
+  }
+  catch(
+    _error) {
+    _msg =
+      "Error running '_verbose_check'.";
+    _msg_error(
+      _msg,
+      0);
+    throw _error;
+  }
   const
     _default =
       "n";
@@ -593,21 +633,25 @@ function
       typeof(
         _apparent_size);
   if ( _apparent_size_type === "undefined" ) {
-    _msg =
-      "Apparent size switch undefined, " +
-      `setting default '${_default}'.`;
-    _msg_info(
-      _msg);
+    if ( _verbose === "y" ) {
+      _msg =
+        "Apparent size switch undefined, " +
+        `setting default '${_default}'.`;
+      _msg_info(
+        _msg);
+    }
     _apparent_size_get =
       true;
   }
   else if ( _apparent_size_type === "string" ) {
     if ( _apparent_size.length < 1 ) {
-      _msg =
-        "Apparent size switch is an empty string, " +
-        `setting default '${_default}'.`;
-      _msg_info(
-        _msg);
+      if ( _verbose === "y" ) {
+        _msg =
+          "Apparent size switch is an empty string, " +
+          `setting default '${_default}'.`;
+        _msg_info(
+          _msg);
+      }
       _apparent_size_get =
         true;
     }
@@ -699,32 +743,54 @@ function
       0);
     throw _error;
   }
+  const
+    _block_size_check_args = [
+      _block_size,
+      _verbose
+    ];
   try {
     _block_size =
-      _block_size_check(
-        _block_size);
+      _block_size_check.apply(
+        null,
+        _block_size_check_args);
   }
   catch(
     _error) {
     _msg =
-      "Error running '_block_size_check'.";
+      "Error running '_block_size_check' with " +
+      "arguments:";
     _msg_error(
       _msg,
       0);
+    _echo2(
+      _block_size_check_args);
+    _echo2(
+      _error);
     throw _error;
   }
+  const
+    _apparent_size_check_args = [
+      _apparent_size,
+      _verbose
+    ];
   try {
     _apparent_size =
-      _apparent_size_check(
-        _apparent_size);
+      _apparent_size_check.apply(
+        null,
+        _apparent_size_check_args);
   }
   catch(
     _error) {
     _msg =
-      "Error running '_apparent_size_check'.";
+      "Error running '_apparent_size_check' " +
+      "with arguments:";
     _msg_error(
       _msg,
       0);
+    _echo2(
+      _apparent_size_check_args);
+    _echo2(
+      _error);
     throw _error;
   }
   if ( _apparent_size === "n" ) {

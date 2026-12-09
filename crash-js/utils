@@ -515,9 +515,9 @@ function
   }
   else {
     _msg =
-      `Switch '${_switch}' has type ` +
-      `'${_switch_type}' but it should be a ` +
-      "string with value 'y' or 'n'.";
+      `Switch '${_switch_name}' has type ` +
+      `'${_switch_type}' and value '${_switch}' ` +
+      "but it should be a string with value 'y' or 'n'.";
     _msg_error(
       _msg,
       0);
@@ -530,8 +530,9 @@ function
   if ( _switch !== "y" &&
        _switch !== "n" ) {
     _msg =
-      `The switch '${_switch}' should have ` +
-      "value 'y' or 'n'.";
+      `Switch '${_switch_name}' has type ` +
+      `'${_switch_type}' and value '${_switch}' ` +
+      "but it should be a string with value 'y' or 'n'.";
     _msg_error(
       _msg,
       0);
