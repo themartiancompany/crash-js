@@ -112,13 +112,27 @@ Be aware it could go offline any time.
 
 Documentation is available in the
 [`docs`](
-  docs) directory and it's written
-in Markdown; manpages can be accessed with
+  https://github.com/themartiancompany/crash-bash-docs)
+submodule directory and it's written
+in Markdown.
+
+Upon installation, manual pages can be consulted with:
 
 ```bash
 man \
   libcrash-js
 ```
+
+The documentation is available in HTML format
+on the submodule's repository's
+[Github pages](
+  https://themartiancompany.github.io/crash-js-docs).
+
+Many programs using the Crash Bash
+library also use the Crash Javascript
+library because programs written with them
+are written same way so it's very easy
+to port them.
 
 An example program using both this library and the
 [Crash Bash](
