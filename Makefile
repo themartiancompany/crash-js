@@ -408,7 +408,7 @@ build-html-md-pandoc:
 	  -s \
 	    "$${PWD}/README.web.md" \
 	  -B \
-	    "$${PWD}/build/dist/crash-js/index.html" \
+	    "$${PWD}/../build/dist/crash-js/index.html" \
 	  -H \
 	    "$${PWD}/README.tags.html" \
 	  -H \
