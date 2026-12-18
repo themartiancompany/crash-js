@@ -29,7 +29,7 @@ programs which allows one to write Javascript
 same as Bash programs, in particular,
 written using the
 [Crash Bash](
-  https://github.com/themartiancompany/crash-bash)
+  crash-bash.humaninstrumentalityproject.org)
 library which work both in a Node.js as well as a browser
 environment without any code changes.
 
@@ -58,10 +58,20 @@ JavaScript programs.
 
 ## Installation
 
-The library in this source repo
-can be installed from source using GNU Make.
+If you are browsing this document from
+[`crash-js.humaninstrumentalityproject.org`](
+  crash-js.humaninstrumentalityproject.org),
+the library is already included and you can
+test its usage by calling its functions
+from your browser's Javascript console
+directly.
+
+If you wish to use the library in a project,
+it can be built and installed
+from source using GNU Make.
 
 ```bash
+make
 make \
   install
 ```
@@ -85,7 +95,7 @@ Node.js module directory.
 The library is officially published on the
 the uncensorable
 [Ur](
-  https://github.com/themartiancompany/ur)
+  ur.humaninstrumentalityproject.org)
 user repository and application store as
 `libcrash-js`.
 The source code is published on the
@@ -100,33 +110,38 @@ ur \
   libcrash-js
 ```
 
-A censorable HTTP Github mirror of the recipe published there
+A censorable HTTP Github mirror of the universal recipe
 (its
 [Gur](
-  https://github.com/themartiancompany/gur) is hosted on
+  https://github.com/themartiancompany/gur)) is hosted on
 [libcrash-js-ur](
   https://github.com/themartiancompany/libcrash-js-ur).
-Be aware it could go offline any time.
+
+A source code mirror can instead be found on
+[`themartiancompany/crash-js`](
+  https://github.com/themartiancompany/crash-js).
+
+Be aware as any censorable mirror it could go offline at any time.
+
 
 ## Documentation
 
-Documentation is available in the
-[`docs`](
-  https://github.com/themartiancompany/crash-bash-docs)
-submodule directory and it's written
-in Markdown.
+Crash Javascript library documentation in HTML format
+can be consulted in HTTP on
+[`crash-js.docs.humaninstrumentalityproject.org`](
+  https://crash-js.docs.humaninstrumentalityproject.org).
 
-Upon installation, manual pages can be consulted with:
-
-```bash
-man \
-  libcrash-js
-```
-
-The documentation is available in HTML format
-on the submodule's repository's
+A mirror of the documentation is published on
+the
 [Github pages](
-  https://themartiancompany.github.io/crash-js-docs).
+  https://themartiancompany.github.io/crash-js-docs)
+of the `docs` documentation source code
+submodule Github mirror from The Martian Company at
+[`crash-js-docs`](
+  https://github.com/themartiancompany/crash-js-docs).
+
+Documentation source is written in Markdown and
+ReSTructured text.
 
 Many programs using the Crash Bash
 library also use the Crash Javascript
@@ -142,6 +157,30 @@ library,
   https://github.com/themartiancompany/ahsi),
 is been made available as a submodule in the
 `examples` directory.
+
+#### Manuals
+
+Manual entries for the library
+can be consulted using the `man` utility and are
+automatically installed with the program.
+
+```bash
+man \
+  libcrash-bash
+```
+
+The library manuals can be browsed in HTML format on
+[`crash-js.man.humaninstrumentalityproject.org`](
+  https://crash-js.man.humaninstrumentalityproject.org).
+
+A mirror is available on the
+[Github Pages](
+  https://themartiancompany.github.io/crash-js-man). 
+of the `man` documentation source code
+submodule Github mirror from The Martian Company at
+[`crash-js-man`](
+  https://github.com/themartiancompany/crash-js-man).
+
 
 ## Contributing
 
@@ -163,7 +202,7 @@ to pass the test.
 Contributing to the software may be eligible
 to a free purchase of the corresponding
 [Ur](
-  https://github.com/themartiancompany/ur)
+  ur.humaninstrumentalityproject.org)
 for the package by
 [The Martian Company](
   https://github.com/themartiancompany).
@@ -171,4 +210,9 @@ for the package by
 ## License
 
 Crash JavaScript is released by Pellegrino Prevete
-under the terms of the GNU Affero General Public License version 3.
+under the terms of the
+[GNU Affero General Public License version 3](
+  COPYING).
+
+- [Authors](
+    AUTHORS.rst)
