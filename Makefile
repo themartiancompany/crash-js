@@ -400,7 +400,7 @@ build-html-md-pandoc:
 	      title:"" \
 	    -o \
 	      "$${PWD}/$${_file%.md}.html"; \
-	done
+	done; \
 	echo \
 	  "Re-building index file to include the library."; \
 	pandoc \
