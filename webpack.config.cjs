@@ -30,11 +30,23 @@ const
   _yargs_helpers_ignore = {
     resourceRegExp:
       /^yargs\/helpers$/
-};
+  };
 const
   _webpack =
     require(
      "webpack");
+const
+  _limit_chunk_count_plugin =
+    _webpack.optimize.LimitChunkCountPlugin; 
+const
+  _limit_chunk_count_plugin_kwargs = {
+    "maxChunks":
+      1
+  };
+const
+  _limit_chunk_count_plugin_instance =
+    new _limit_chunk_count_plugin(
+      _limit_chunk_count_plugin_kwargs);
 const
   _ignore_plugin =
     _webpack.IgnorePlugin; 
@@ -90,6 +102,7 @@ module.exports = {
     { yargs:
         'yargs' },
   plugins: [
+    _limit_chunk_count_plugin_instance,
     _node_fs_ignore_plugin,
     _yargs_ignore_plugin,
     _yargs_helpers_ignore_plugin
