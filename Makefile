@@ -341,7 +341,7 @@ html:
 	  $(RST_FILES) \
 	  *".html" \
 	  *".tags" \
-	  "build/dist/crash-js/crash-js.js" \
+	  "build/dist/$(_PROJECT)/$(_PROJECT).js" \
 	  "$(BUILD_HTML_DIR)"; \
 	cp \
 	  "$${PWD}/man/dark-mode.css" \
@@ -406,7 +406,7 @@ build-html-md-pandoc:
 	  --verbose \
 	  -s \
 	    "$${PWD}/README.web.md" \
-	  -H \
+	  -B \
 	    "$${PWD}/../build/dist/crash-js/index.html" \
 	  -H \
 	    "$${PWD}/README.tags.html" \
