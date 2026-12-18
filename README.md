@@ -29,7 +29,7 @@ programs which allows one to write Javascript
 same as Bash programs, in particular,
 written using the
 [Crash Bash](
-  crash-bash.humaninstrumentalityproject.org)
+  https://crash-bash.humaninstrumentalityproject.org)
 library which work both in a Node.js as well as a browser
 environment without any code changes.
 
@@ -60,7 +60,7 @@ JavaScript programs.
 
 If you are browsing this document from
 [`crash-js.humaninstrumentalityproject.org`](
-  crash-js.humaninstrumentalityproject.org),
+  https://crash-js.humaninstrumentalityproject.org),
 the library is already included and you can
 test its usage by calling its functions
 from your browser's Javascript console
@@ -95,7 +95,7 @@ Node.js module directory.
 The library is officially published on the
 the uncensorable
 [Ur](
-  ur.humaninstrumentalityproject.org)
+  https://ur.humaninstrumentalityproject.org)
 user repository and application store as
 `libcrash-js`.
 The source code is published on the
@@ -151,7 +151,7 @@ to port them.
 
 An example program using both this library and the
 [Crash Bash](
-  https://github.com/themartiancompany/crash-bash)
+  https://crash-bash.humaninstrumentalityproject.org)
 library,
 [ahsi](
   https://github.com/themartiancompany/ahsi),
@@ -166,7 +166,7 @@ automatically installed with the program.
 
 ```bash
 man \
-  libcrash-bash
+  libcrash-js
 ```
 
 The library manuals can be browsed in HTML format on
@@ -202,7 +202,7 @@ to pass the test.
 Contributing to the software may be eligible
 to a free purchase of the corresponding
 [Ur](
-  ur.humaninstrumentalityproject.org)
+  https://ur.humaninstrumentalityproject.org)
 for the package by
 [The Martian Company](
   https://github.com/themartiancompany).
