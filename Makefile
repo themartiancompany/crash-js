@@ -92,7 +92,7 @@ NPM_FILES=\
 
 _BUILD_TARGETS:=\
   build \
-  build-man
+  build-man \
   build-npm \
   build-webpack \
   gh-pages \
@@ -341,6 +341,7 @@ html:
 	  $(RST_FILES) \
 	  *".html" \
 	  *".tags" \
+	  "build/dist/crash-js/crash-js.js" \
 	  "$(BUILD_HTML_DIR)"; \
 	cp \
 	  "$${PWD}/man/dark-mode.css" \
@@ -401,16 +402,12 @@ build-html-md-pandoc:
 	done
 	echo \
 	  "Re-building index file to include the library."; \
-	cp \
-	  -v \
-	  "../dist/crash-js/crash-js.js" \
-	  "$${PWD}"; \
 	pandoc \
 	  --verbose \
 	  -s \
 	    "$${PWD}/README.web.md" \
 	  -H \
-	    "$${PWD}/../dist/crash-js/index.html" \
+	    "$${PWD}/../build/dist/crash-js/index.html" \
 	  -H \
 	    "$${PWD}/README.tags.html" \
 	  -H \
