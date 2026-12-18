@@ -342,6 +342,7 @@ html:
 	  *".html" \
 	  *".tags" \
 	  "build/dist/$(_PROJECT)/$(_PROJECT).js" \
+	  "build/dist/$(_PROJECT)/fs-worker.js" \
 	  "$(BUILD_HTML_DIR)"; \
 	cp \
 	  "$${PWD}/man/dark-mode.css" \
@@ -407,7 +408,7 @@ build-html-md-pandoc:
 	  -s \
 	    "$${PWD}/README.web.md" \
 	  -B \
-	    "$${PWD}/../build/dist/crash-js/index.html" \
+	    "$${PWD}/build/dist/crash-js/index.html" \
 	  -H \
 	    "$${PWD}/README.tags.html" \
 	  -H \
