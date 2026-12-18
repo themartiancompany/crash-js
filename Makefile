@@ -624,8 +624,7 @@ publish-gh-pages:
 	git \
 	  push \
 	    "origin-$(_GITHUB_NS)" \
-	    "gh-pages" \
-	    --force
+	    "gh-pages";
 
 uninstall: uninstall-scripts uninstall-man
 
