@@ -458,8 +458,6 @@ gh-pages:
 	    --initial-branch \
 	      "gh-pages" || \
 	true; \
-	make \
-	  html
 	git \
 	  -C \
 	    "$(BUILD_HTML_DIR)" \
@@ -475,6 +473,8 @@ gh-pages:
 	    "origin-$(_GITHUB_NS)" \
 	      "gh-pages" || \
 	true; \
+	make \
+	  html; \
 	cd \
 	  "$(BUILD_HTML_DIR)"; \
 	git \
