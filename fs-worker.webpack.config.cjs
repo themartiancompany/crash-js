@@ -45,6 +45,22 @@ const
   _output_file_name =
     `${_input_file_name}.js`;
 const
+  _webpack =
+    require(
+     "webpack");
+const
+  _limit_chunk_count_plugin =
+    _webpack.optimize.LimitChunkCountPlugin; 
+const
+  _limit_chunk_count_plugin_kwargs = {
+    "maxChunks":
+      1
+  };
+const
+  _limit_chunk_count_plugin_instance =
+    new _limit_chunk_count_plugin(
+      _limit_chunk_count_plugin_kwargs);
+const
   _output = {
     path:
       _output_dir,
@@ -78,5 +94,8 @@ module.exports = {
           __dirname,
           'node_modules/path/mod.js'),
     },
-  }
+  },
+  plugins: [
+    _limit_chunk_count_plugin_instance,
+  ]
 };
