@@ -4,3 +4,6 @@
 [submodule "docs"]
 	path = docs
 	url = https://github.com/themartiancompany/crash-js-docs
+[submodule "man"]
+	path = man
+	url = https://github.com/themartiancompany/crash-js-man
