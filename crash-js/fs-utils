@@ -1420,6 +1420,11 @@ async function
     //   //   "quiet"] =
     //   //   "y";
     // }
+    // COMMENT:
+    //   You know I think it's very
+    //   possible one can do like
+    //   'await import npm' and ask
+    //   for the global install location.
     const
       _run_args = [
         "sync",      // run mode
